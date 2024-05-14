@@ -14,3 +14,5 @@
   - [概述](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%E6%A6%82%E8%BF%B0)
   - [系统管理员操作](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86%E5%91%98%E6%93%8D%E4%BD%9C)
   - [终端用户操作](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%BB%88%E7%AB%AF%E7%94%A8%E6%88%B7%E6%93%8D%E4%BD%9C)
+- [常见问题](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+- [故障排查](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5)
