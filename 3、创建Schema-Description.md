@@ -1,0 +1,20 @@
+## 背景
+
+创建Data Profile之后，为了更好让大语言模型能够更好的理解数据表，需要对数据表的Schema添加相关的说明
+
+
+## 创建Schema Description
+
+- 点击Schema_Description_Management
+
+    - table annotation：数据表说明
+    - name：字段的名称
+    - datatype ：字段的数据表说明
+    - comment ：字段的解释说明，字段的含义的解释
+    - annotation：字段的同义词或者其他注释，字段的示例数据（包括常见的数据举例）以及字段的操作说明，比如某些字段是使用sum，count等操作
+
+
+<img width="595" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/09b40b00-c5c6-44d7-94cb-566c0d8f3ad9">
+
+
+
