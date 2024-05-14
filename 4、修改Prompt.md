@@ -15,6 +15,13 @@
 - Text2SQL Prompt
   - 进行Text2SQL的关键Prompt
 - Data Summary Prompt
-  - 主要进行数据总结的Prompt
-- 
+  - 主要进行数据总结的Prompt，讲数据给到LLM生成总结性文字
+- Data Visualization Prompt
+  - 利用LLM选择合适的可视化图形
+- Agent Task Prompt
+  - 利用LLM的理解能力+业务知识，将复杂的业务问题拆分成多个维度的子问题
+- Agent Data Analyse Prompt
+  - 针对复杂的业务问题，拆分成多个子任务之后，每个子任务进行数据查询，查询完成后，将数据和问题给到LLM进行数据分析
+- Suggest Question Prompt
+  - 根据用户的提问生成建议问题
 
