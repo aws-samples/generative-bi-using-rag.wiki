@@ -6,7 +6,7 @@
   - [术语和概念](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%9C%AF%E8%AF%AD%E5%92%8C%E6%A6%82%E5%BF%B5)
 - [架构概览](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88)
   - [架构图](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%9E%B6%E6%9E%84%E5%9B%BE)
-- [架构设计细节]
+- [架构设计]
   - [方案指南遇到的挑战及应对]
   - [方案指南架构设计思路]
   - [方案指南中的AWS服务]
