@@ -10,7 +10,7 @@
   - [方案指南遇到的挑战及应对](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97%E9%81%87%E5%88%B0%E7%9A%84%E6%8C%91%E6%88%98%E5%8F%8A%E5%BA%94%E5%AF%B9)
   - [方案指南架构设计思路](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF)
   - [方案指南中的AWS服务]
-- [用户指南]
-  - [概述]
-  - [系统管理员操作]
+- [用户指南](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97)
+  - [概述](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%E6%A6%82%E8%BF%B0)
+  - [系统管理员操作](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86%E5%91%98%E6%93%8D%E4%BD%9C)
   - [终端用户操作]
