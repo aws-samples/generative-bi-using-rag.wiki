@@ -8,7 +8,7 @@
   - [架构图](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%9E%B6%E6%9E%84%E5%9B%BE)
 - [架构设计](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
   - [方案指南遇到的挑战及应对](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97%E9%81%87%E5%88%B0%E7%9A%84%E6%8C%91%E6%88%98%E5%8F%8A%E5%BA%94%E5%AF%B9)
-  - [方案指南重点模块设计](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1%E6%80%9D%E8%B7%AF)
+  - [方案指南重点模块介绍](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97%E9%87%8D%E7%82%B9%E6%A8%A1%E5%9D%97%E4%BB%8B%E7%BB%8D)
     - [数据ETL](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%95%B0%E6%8D%AEETL)
     - [提示词工程](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B)
     - [知识检索](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%9F%A5%E8%AF%86%E6%A3%80%E7%B4%A2)
