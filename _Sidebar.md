@@ -14,8 +14,8 @@
     - [知识检索](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%9F%A5%E8%AF%86%E6%A3%80%E7%B4%A2)
     - [数据检索反馈机制](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%A3%80%E7%B4%A2%E6%95%B0%E6%8D%AE%E5%8F%8D%E9%A6%88%E6%9C%BA%E5%88%B6)
     - [意图识别](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%84%8F%E5%9B%BE%E8%AF%86%E5%88%AB)
-  - [方案指南中的AWS服务]
-- [部署规划]()
+  - [方案指南中的AWS服务]()
+- [部署规划](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E9%83%A8%E7%BD%B2%E8%A7%84%E5%88%92)
 - [部署解决方案指南](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E9%83%A8%E7%BD%B2%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97)
 - [用户指南](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97)
   - [概述](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%94%A8%E6%88%B7%E6%8C%87%E5%8D%97%E6%A6%82%E8%BF%B0)
