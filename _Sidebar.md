@@ -12,6 +12,7 @@
     - [数据ETL](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%95%B0%E6%8D%AEETL)
     - [提示词工程](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B)
     - [知识检索](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%9F%A5%E8%AF%86%E6%A3%80%E7%B4%A2)
+    - [数据检索反馈机制](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%A3%80%E7%B4%A2%E6%95%B0%E6%8D%AE%E5%8F%8D%E9%A6%88%E6%9C%BA%E5%88%B6)
   - [方案指南中的AWS服务]
 - [部署规划]()
 - [部署解决方案指南](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E9%83%A8%E7%BD%B2%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97)
