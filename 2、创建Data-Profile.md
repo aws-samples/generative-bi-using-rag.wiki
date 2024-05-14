@@ -14,7 +14,7 @@
    - 选择相关的数据表
    - 点击创建Data Proflie
 
-- 刷新Data_Profile_Management页面获取Table Schema info
+## 刷新Data_Profile_Management页面获取Table Schema info
 
 刷新Data_Profile_Management页面，选择Data Profile
 
