@@ -25,7 +25,7 @@
   - [系统管理员操作](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86%E5%91%98%E6%93%8D%E4%BD%9C)
     - [1、创建数据库连接](https://github.com/aws-samples/generative-bi-using-rag/wiki/1%E3%80%81%E5%88%9B%E5%BB%BA%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5)
     - [2、创建Data Profile](https://github.com/aws-samples/generative-bi-using-rag/wiki/2%E3%80%81%E5%88%9B%E5%BB%BAData-Profile)
-    - [3、创建Schema-Description](https://github.com/aws-samples/generative-bi-using-rag/wiki/3%E3%80%81%E5%88%9B%E5%BB%BASchema-Description)
+    - [3、创建Schema Description](https://github.com/aws-samples/generative-bi-using-rag/wiki/3%E3%80%81%E5%88%9B%E5%BB%BASchema-Description)
     - [4、修改Prompt](https://github.com/aws-samples/generative-bi-using-rag/wiki/4%E3%80%81%E4%BF%AE%E6%94%B9Prompt)
     - [5、添加业务知识](https://github.com/aws-samples/generative-bi-using-rag/wiki/5%E3%80%81%E6%B7%BB%E5%8A%A0%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86)
   - [终端用户操作](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E7%BB%88%E7%AB%AF%E7%94%A8%E6%88%B7%E6%93%8D%E4%BD%9C)
