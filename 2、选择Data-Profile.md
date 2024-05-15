@@ -1,1 +1,0 @@
-2、选择Data Profile
