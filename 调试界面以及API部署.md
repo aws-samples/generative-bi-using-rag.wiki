@@ -202,31 +202,3 @@ npx cdk deploy --parameters S3ModelAssetsBucket=<s3_bucket_name>
 在 CDK 堆栈部署后,等待大约10分钟以完成初始化。然后,在浏览器中打开 Streamlit Web UI:`http://<your-ec2-public-ip>`
 
 注意:使用 HTTP 而不是 HTTPS。
-
-## 如何在演示应用程序中使用自定义数据源
-1. 首先在数据连接管理和数据配置文件管理中创建相应的数据配置文件。
-
-![AddConnect](assets/add_database_connect.png)
-
-2. 在选择数据配置文件后,开始提问。对于简单的问题,LLM 可以直接生成正确的 SQL。如果生成的 SQL 不正确,请尝试为 Schema 添加更多注释。
-
-![CreateProfile](assets/create_data_profile.png)
-
-然后刷新此网页,单击获取表定义
-
-![UpdateProfile](assets/update_data_profile.png)
-
-3. 使用 Schema 管理页面,选择数据配置文件,并为表和字段添加注释。这些注释将包含在发送给 LLM 的提示中。
-   (1) 对于某些字段,请为 Annotation 属性添加值,例如"Values: Y|N"、"Values: 上海|江苏"。
-   (2) 对于表注释,添加领域知识以帮助回答业务问题。
-
-![AddSchema](assets/add_schema_management.png)
-
-![UpdateSchema](assets/update_schema_management.png)
-
-4. 再次提出问题。如果仍然无法生成正确的 SQL,请将示例 QA 对添加到 OpenSearch。
-   (1) 使用索引管理页面,选择数据配置文件,然后您可以添加、查看和删除 QA 对。
-
-![AddIndex](assets/add_index_sample.png)
-
-5. 再次提问。理论上,RAG 方法(PE 使用少量示例)现在应该能够生成正确的 SQL。
