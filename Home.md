@@ -1,2 +1,1 @@
-Welcome to the generative-bi-using-rag wiki!
-
+本手册记录了生成式BI解决方案指引的相关内容
