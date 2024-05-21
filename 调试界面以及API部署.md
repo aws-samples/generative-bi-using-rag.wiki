@@ -67,6 +67,9 @@ sudo yum install docker python3-pip git -y && pip3 install -U awscli && sudo pip
 # 修复docker的python包装器7.0 SSL版本问题
 pip3 install docker==6.1.3 
 
+# 修复requests版本升级导致的问题
+pip3 install requests==2.31.0
+
 # 配置组件
 sudo systemctl enable docker && sudo systemctl start docker && sudo usermod -aG docker $USER
 
