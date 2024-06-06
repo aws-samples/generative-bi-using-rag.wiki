@@ -14,13 +14,7 @@
    - 选择相关的数据表
    - 点击创建Data Proflie
 
-## 刷新Data_Profile_Management页面获取Table Schema info
 
-刷新Data_Profile_Management页面，选择Data Profile
-
-<img width="617" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/25c076fc-ae16-41b3-b3de-ebcc4075094d">
-
-点击Fetch Table 获取数据表的Schema信息
 
 
 
