@@ -95,6 +95,49 @@ git clone https://github.com/aws-samples/generative-bi-using-rag.git
 # 在.env文件里配置环境变量，修改AWS_DEFAULT_REGION为你的EC2所在的区域
 cd generative-bi-using-rag/application && cp .env.template .env 
 
+```
+
+配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
+
+
+修改如下文件
+
+application/config_files/stauth_config.yaml
+
+
+这里是一个例子
+
+```yaml
+credentials:
+  usernames:
+    jsmith:
+      email: jsmith@gmail.com
+      name: John Smith
+      password: abc # To be replaced with hashed password
+    rbriggs:
+      email: rbriggs@gmail.com
+      name: Rebecca Briggs
+      password: def # To be replaced with hashed password
+cookie:
+  expiry_days: 30
+  key: random_signature_key # Must be string
+  name: random_cookie_name
+preauthorized:
+  emails:
+  - melsby@gmail.com
+```
+
+密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
+
+```python
+from streamlit_authenticator.utilities.hasher import Hasher
+hashed_passwords = Hasher(['abc', 'def']).generate()
+```
+
+编译文件，构建docker镜像
+
+```
+
 # 在本地构建docker镜像
 docker-compose build
 
@@ -103,10 +146,14 @@ docker-compose up -d
 
 # 等待3分钟，等MySQL和OpenSearch初始化完成
 sleep 180
+
 ```
 
+
 ## 5. 初始化MySQL
+
 在终端里继续执行以下命令:
+
 ```bash
 cd initial_data && wget https://github.com/fengxu1211/generative-bi-using-rag/raw/demo_data/application/initial_data/init_mysql_db.sql.zip
 
@@ -144,48 +191,15 @@ docker exec nlq-webserver python opensearch_deploy.py custom false
 
 注意:使用 HTTP 而不是 HTTPS。
 
-默认的账户名和密码是
+输入设置的用户名和密码
 
 ```
 username: admin
-password: awsadmin
+password: 
 ```
 
-如果你想修改密码或者增加用户，可以修改如下文件
 
-
-application/config_files/stauth_config.yaml
-
-这里是一个例子
-
-```yaml
-credentials:
-  usernames:
-    jsmith:
-      email: jsmith@gmail.com
-      name: John Smith
-      password: abc # To be replaced with hashed password
-    rbriggs:
-      email: rbriggs@gmail.com
-      name: Rebecca Briggs
-      password: def # To be replaced with hashed password
-cookie:
-  expiry_days: 30
-  key: random_signature_key # Must be string
-  name: random_cookie_name
-preauthorized:
-  emails:
-  - melsby@gmail.com
-```
-
-密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
-
-```python
-from streamlit_authenticator.utilities.hasher import Hasher
-hashed_passwords = Hasher(['abc', 'def']).generate()
-```
-
-# CDK部署
+# CDK部署（正在测试）
 
 对于全球区域,执行以下命令:
 ```bash
