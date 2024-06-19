@@ -28,10 +28,17 @@
             "Sid": "VisualEditor0",
             "Effect": "Allow",
             "Action": [
-                "bedrock:*",
-                "dynamodb:*"
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream",
+                "dynamodb:*Table",
+                "dynamodb:*Item",
+                "dynamodb:Scan",
+                "dynamodb:Query"
             ],
-            "Resource": "*"
+            "Resource": [
+                "arn:aws:bedrock:us-west-2::foundation-model/*",
+                "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
+            ]
         }
     ]
 }
@@ -129,10 +136,19 @@ preauthorized:
 
 密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
 
-```python
-from streamlit_authenticator.utilities.hasher import Hasher
-hashed_passwords = Hasher(['abc', 'def']).generate()
+```bash
+pip install streamlit-authenticator~=0.3.2
+
+python3 generate_streamlit_password.py
 ```
+
+输入需要转换的密码，就可以得到哈希过之后的密码，将改密码添加到，application/config_files/stauth_config.yaml文件中
+```
+please enter the password: abc
+
+hashed_passwords:  xxxxxxxxxxxx
+```
+
 
 编译文件，构建docker镜像
 
