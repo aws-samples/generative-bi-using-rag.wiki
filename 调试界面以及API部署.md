@@ -165,6 +165,12 @@ sleep 180
 
 ```
 
+如果修改了代码，需要重新编译，可以执行
+
+```
+bash docker-compose-build.sh
+```
+
 
 ## 5. 初始化MySQL
 
