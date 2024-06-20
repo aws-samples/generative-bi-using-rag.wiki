@@ -1,5 +1,4 @@
-- [Manual Deployment](# 1、Manual Deployment)
-- [CDK](# 2、CDK （coming soon))
+
 
 # 1、Manual Deployment
 
