@@ -120,28 +120,6 @@ Modify the following file:
 application/config_files/stauth_config.yaml
 
 
-This is an example.
-
-```yaml
-credentials:
-  usernames:
-    jsmith:
-      email: jsmith@gmail.com
-      name: John Smith
-      password: abc # To be replaced with hashed password
-    rbriggs:
-      email: rbriggs@gmail.com
-      name: Rebecca Briggs
-      password: def # To be replaced with hashed password
-cookie:
-  expiry_days: 30
-  key: random_signature_key # Must be string
-  name: random_cookie_name
-preauthorized:
-  emails:
-  - melsby@gmail.com
-```
-
 The password needs to be converted from plaintext to a hashed password, which can be obtained through the following methods
 
 
@@ -158,6 +136,26 @@ Enter the password that needs to be converted to obtain the hashed password, and
 please enter the password: abc
 
 hashed_passwords:  xxxxxxxxxxxx
+```
+
+Copy xxxxxxxxxxxxxx to the password file. If you want to add multiple usernames, you can also configure them in the stauth_config.yaml file
+
+```
+credentials:
+  usernames:
+    admin:
+      email: amazon@amazon.com
+      failed_login_attempts: 0 # Will be managed automatically
+      logged_in: False # Will be managed automatically
+      name: AWS
+      password: xxxxx # Set the password following instructions in README
+cookie:
+  expiry_days: 30
+  key: some_signature_key # Must be string
+  name: some_cookie_name
+pre-authorized:
+  emails:
+    - amazon@amazon.com
 ```
 
 Compile files and build Docker images
@@ -197,23 +195,10 @@ docker exec nlq-mysql sh -c "mysql -u root -ppassword -D llm  < /opt/data/init_m
 
 ## 6. Initialize Amazon OpenSearch docker version
 
-6.1 Initialize the index for the sample data by creating a new index
+6.1 Creating Index
 
 ```bash
 docker exec nlq-webserver python opensearch_deploy.py
-```
-
-If the command fails due to any errors, delete the index and rerun the previous command:
-
-
-```bash
-curl -XDELETE -k -u admin:admin "https://localhost:9200/uba"
-```
-
-6.2 (Optional) Bulk import custom QA data by appending to an existing index: 
-
-```bash
-docker exec nlq-webserver python opensearch_deploy.py custom false
 ```
 
 ## 7. Access the Streamlit Web UI
