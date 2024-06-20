@@ -1,4 +1,4 @@
-- [Manual Deployment](#Manual Deployment)
+- [Manual Deployment](# 1、Manual Deployment)
 - [CDK](#CDK)
 
 # 1、Manual Deployment
