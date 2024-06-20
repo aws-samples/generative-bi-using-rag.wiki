@@ -40,3 +40,6 @@
 - [贡献人员](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E8%B4%A1%E7%8C%AE%E4%BA%BA%E5%91%98)
 ******
 - [HomePage](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
+- [Deployment Solution Guide](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
+    - [Deployment of Debugging Interface and API](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
+    - [Deployment of End-User Interface](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
