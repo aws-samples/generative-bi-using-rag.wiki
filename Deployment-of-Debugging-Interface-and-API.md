@@ -1,6 +1,7 @@
 - [Manual Deployment](#Manual Deployment)
+- [CDK](#CDK)
 
-# Manual Deployment
+# 1、Manual Deployment
 
 ## 1. Prepare EC2 Instance
 Create an EC2 with following configuration:
@@ -239,5 +240,5 @@ Note: Use HTTP instead of HTTPS.
 
 
 
-# CDK （coming soon）
+# 2、CDK （coming soon）
 
