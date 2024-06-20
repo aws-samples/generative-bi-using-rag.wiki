@@ -112,28 +112,6 @@ cd generative-bi-using-rag/application && cp .env.template .env
 application/config_files/stauth_config.yaml
 
 
-这里是一个例子
-
-```yaml
-credentials:
-  usernames:
-    jsmith:
-      email: jsmith@gmail.com
-      name: John Smith
-      password: abc # To be replaced with hashed password
-    rbriggs:
-      email: rbriggs@gmail.com
-      name: Rebecca Briggs
-      password: def # To be replaced with hashed password
-cookie:
-  expiry_days: 30
-  key: random_signature_key # Must be string
-  name: random_cookie_name
-preauthorized:
-  emails:
-  - melsby@gmail.com
-```
-
 密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
 
 ```bash
@@ -143,10 +121,31 @@ python3 generate_streamlit_password.py
 ```
 
 输入需要转换的密码，就可以得到哈希过之后的密码，将改密码添加到，application/config_files/stauth_config.yaml文件中
+
 ```
 please enter the password: abc
 
 hashed_passwords:  xxxxxxxxxxxx
+```
+
+将xxxxxxxxxxxx，copy到password这个地方，如果想添加多个用户名，也可以在stauth_config.yaml这个文件进行配置
+
+```
+credentials:
+  usernames:
+    admin:
+      email: amazon@amazon.com
+      failed_login_attempts: 0 # Will be managed automatically
+      logged_in: False # Will be managed automatically
+      name: AWS
+      password: # Set the password following instructions in README
+cookie:
+  expiry_days: 30
+  key: some_signature_key # Must be string
+  name: some_cookie_name
+pre-authorized:
+  emails:
+    - amazon@amazon.com
 ```
 
 
@@ -191,25 +190,10 @@ docker exec nlq-mysql sh -c "mysql -u root -ppassword -D llm  < /opt/data/init_m
 docker exec nlq-webserver python opensearch_deploy.py
 ```
 
-如果脚本执行因任何错误而失败。 请使用以下命令删除索引并重新运行上一个命令。
-```bash
-curl -XDELETE -k -u admin:admin "https://localhost:9200/uba"
-```
-
-6.2 (可选)通过向已有索引追加数据(Append)来批量导入自定义QA数据
-```bash
-docker exec nlq-webserver python opensearch_deploy.py custom false
-```
 
 ## 7. 访问Streamlit Web UI调试页面
 
 在浏览器中打开网址: `http://<your-ec2-public-ip>` 
-
-注意:使用 HTTP 而不是 HTTPS。
-
-## 8. 访问API
-
-在浏览器中打开网址: `http://<your-ec2-public-ip>:8000` 
 
 注意:使用 HTTP 而不是 HTTPS。
 
@@ -219,6 +203,13 @@ docker exec nlq-webserver python opensearch_deploy.py custom false
 username: admin
 password: 
 ```
+
+## 8. 访问API
+
+在浏览器中打开网址: `http://<your-ec2-public-ip>:8000` 
+
+注意:使用 HTTP 而不是 HTTPS。
+
 
 
 # CDK部署（正在测试）
