@@ -41,5 +41,5 @@
 ******
 - [HomePage](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
 - [Deployment Solution Guide](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
-    - [Deployment of Debugging Interface and API](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
+    - [Deployment of Debugging Interface and API](https://github.com/aws-samples/generative-bi-using-rag/wiki/Deployment-of-Debugging-Interface-and-API)
     - [Deployment of End-User Interface](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
