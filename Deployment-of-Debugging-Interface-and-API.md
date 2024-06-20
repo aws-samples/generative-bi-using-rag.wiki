@@ -1,4 +1,4 @@
-[TOC]
+- [Manual Deployment](#Manual Deployment)
 
 # Manual Deployment
 
