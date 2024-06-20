@@ -38,3 +38,5 @@
 - [卸载解决方案指南](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E5%8D%B8%E8%BD%BD%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E6%8C%87%E5%8D%97)
 - [文档修订信息](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E6%96%87%E6%A1%A3%E4%BF%AE%E8%AE%A2%E4%BF%A1%E6%81%AF)
 - [贡献人员](https://github.com/aws-samples/generative-bi-using-rag/wiki/%E8%B4%A1%E7%8C%AE%E4%BA%BA%E5%91%98)
+******
+- [HomePage](https://github.com/aws-samples/generative-bi-using-rag/wiki/HomePage)
