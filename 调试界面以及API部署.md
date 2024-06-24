@@ -52,6 +52,40 @@
     ]
 }
 ```
+
+国内用户权限
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:*Table",
+                "dynamodb:*Item",
+                "dynamodb:Scan",
+                "dynamodb:Query"
+            ],
+            "Resource": "arn:aws-cn:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
+            
+        },
+        {
+            "Sid": "SecretsManagerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws-cn:secretsmanager:us-west-2:**YOURACCOUNTID**:secret:*"
+        }
+
+    ]
+}
+
+```
+
+
 最后为你的EC2实例绑定IAM角色, 可以参考[EC2文档-使用IAM角色](https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html#working-with-iam-roles)
 
 2.2 Amazon Bedrock的模型访问权限
