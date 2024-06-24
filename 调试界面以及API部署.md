@@ -68,7 +68,7 @@
                 "dynamodb:Scan",
                 "dynamodb:Query"
             ],
-            "Resource": "arn:aws-cn:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
+            "Resource": "arn:aws-cn:dynamodb:cn-north-1:**YOURACCOUNTID**:table/Nlq*"
             
         },
         {
@@ -77,7 +77,7 @@
             "Action": [
                 "secretsmanager:GetSecretValue"
             ],
-            "Resource": "arn:aws-cn:secretsmanager:us-west-2:**YOURACCOUNTID**:secret:*"
+            "Resource": "arn:aws-cn:secretsmanager:cn-north-1:**YOURACCOUNTID**:secret:*"
         }
 
     ]
