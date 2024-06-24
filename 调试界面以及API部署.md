@@ -39,7 +39,16 @@
                 "arn:aws:bedrock:us-west-2::foundation-model/*",
                 "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
             ]
+        },
+        {
+            "Sid": "SecretsManagerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws:secretsmanager:us-west-2:**YOURACCOUNTID**:secret:*"
         }
+
     ]
 }
 ```
