@@ -7,7 +7,7 @@
     - 实例类型: t3.large或更高配置
     - VPC: 使用默认的VPC并部署在公有子网
     - 安全组: 允许任何位置访问22, 80, 8000端口 (勾选允许来自以下对象的SSH流量和允许来自互联网的HTTP流量）
-    - 存储(卷): 1个GP3卷 - 30 GiB
+    - 存储(卷): 1个GP3卷 - 50 GiB
 
 ## 2. 配置权限
 
@@ -107,37 +107,108 @@ sudo su - ec2-user
 ```
 
 ```bash
-# 安装组件
-sudo dnf install docker python3-pip git -y && pip3 install -U awscli && pip3 install docker-compose
+# 对于组件
 
-# 对于 Amazon Linux 2，可以使用yum 替换 dnf
+sudo yum install docker python3-pip git -y
 
-sudo yum install docker python3-pip git -y && pip3 install -U awscli && sudo pip3 install docker-compose
+# 安装aws cli
+
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+unzip awscliv2.zip
+
+sudo ./aws/install
+
+sudo ln -s /usr/local/bin/aws /usr/bin/aws
+
+# 安装docker-compose
+
+sudo pip3 install --ignore-installed docker-compose
 
 # 修复docker的python包装器7.0 SSL版本问题
+
 pip3 install docker==6.1.3 
 
 # 修复requests版本升级导致的问题
+
 pip3 install requests==2.31.0
 
 # 配置组件
-sudo systemctl enable docker && sudo systemctl start docker && sudo usermod -aG docker $USER
+sudo systemctl enable docker
 
-# 退出终端
-exit
+sudo systemctl start docker
+
+sudo usermod -aG docker $USER
+
+# 刷新当前用户的组成员身份
+
+newgrp docker
+
 ```
 
-## 4. 安装Demo应用
+## 3. 准备OpenSearch服务
 
-重新开启一个终端会话，继续执行以下命令:
+### 3.1 使用AWS服务（推荐）
 
-注意：所有命令请一行一行执行。
+创建AWS OpenSearch 服务，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
+
+创建完成之后，需要将host、用户名、密码一起上传到AWS Secrets Manager中
+
+具体示例如下
+
+密钥名称
+- opensearch-host-url
+- 密钥键值
+- 密钥键：host，密钥值：search-xxxx-xxxxx.aos.us-west-2.on.aws（不带http）
+
+
+- 密钥名称
+  - opensearch-master-user
+- 密钥键值
+  - 密钥键：username，密钥值，xxxx
+  - 密钥键：password，密钥值，xxxx
+
+
+### 3.2 使用OpenSearch Docker服务（强烈不推荐）
 
 ```bash
 # 以用户ec2-user作为登录用户
 
 # 配置OpenSearch的服务器参数
 sudo sh -c "echo 'vm.max_map_count=262144' > /etc/sysctl.conf" && sudo sysctl -p
+
+```
+
+
+## 4. 准备访问BedRock的权限
+
+目前有两种方式，一种是Role的方式进行访问，一种是AK/SK的方式
+
+### 4.1 Role的方式
+
+如上，IAM Role的权限所讲设置即可
+
+
+### 4.3 AK/SK访问BedRock
+
+需要提前准备好AK/SK，将AK/SK存储到AWS Secrets Manager中
+
+示例如下：
+
+- 密钥名称
+  - bedrock-ak-sk
+- 密钥键值
+  - 密钥键：access_key_id，密钥值，xxxx
+  - 密钥键：secret_access_key，密钥值，xxxx
+
+
+## 5. 安装Demo应用
+
+注意：所有命令请一行一行执行。
+
+```bash
+# 以用户ec2-user作为登录用户
+
 
 # 克隆代码
 git clone https://github.com/aws-samples/generative-bi-using-rag.git
@@ -146,6 +217,90 @@ git clone https://github.com/aws-samples/generative-bi-using-rag.git
 cd generative-bi-using-rag/application && cp .env.template .env 
 
 ```
+
+### 5.1 配置env文件
+
+
+- OpenSearch配置
+
+OpenSearch 有两种，如果是AWS OpenSearch 服务的话，请使用如下配置
+
+
+```bash
+OPENSEARCH_TYPE=service       # 设置OpenSearch类型
+AOS_AWS_REGION=us-west-2      # 设置OpenSearch region
+AOS_INDEX=uba                 # 设置索引名称
+AOS_INDEX_NER=uba_ner         # 设置索引名称
+AOS_INDEX_AGENT=uba_agent     # 设置索引名称
+```
+
+如果是本地启动的OpenSearch Docker的话，使用如下配置
+
+```bash
+OPENSEARCH_TYPE=docker
+AOS_HOST=opensearch-node1
+AOS_PORT=9200
+AOS_AWS_REGION=us-west-2
+AOS_DOMAIN=llm-data-analytics
+AOS_INDEX=uba
+AOS_INDEX_NER=uba_ner
+AOS_INDEX_AGENT=uba_agent
+AOS_USER=admin
+AOS_PASSWORD=admin
+```
+
+
+- 数据库配置
+
+
+如果用户有自己的数据库RDS MySQL，Amazon Redshift，PostgreSQL，用户需要准备好数据库链接
+
+如果用户暂时不准备创建RDS，那么可以使用本地的MySQL Docker 验证效果，相关配置如下，如果已经有数据库连接，下面的配置可以删除
+
+```bash
+RDS_MYSQL_USERNAME=llmdata
+RDS_MYSQL_PASSWORD=llmdata
+RDS_MYSQL_HOST=mysql-db
+RDS_MYSQL_PORT=3306
+RDS_MYSQL_DBNAME=llm
+```
+
+- Embedding设置
+
+需要设置Embedding的模型名称和维度值
+
+```bash
+EMBEDDING_DIMENSION=1536
+BEDROCK_EMBEDDING_MODEL=amazon.titan-embed-text-v1
+```
+
+- AWS region配置
+
+```bash
+BEDROCK_REGION=us-west-2
+RDS_REGION_NAME=us-west-2
+AWS_DEFAULT_REGION=us-west-2
+DYNAMODB_AWS_REGION=us-west-2
+```
+
+- 密钥配置
+
+如果使用AK/SK访问BedRock，需要提前存储好AK/SK，到AWS Secrets Manager中
+
+如果使用IAM Role，请**删除BEDROCK_SECRETS_AK_SK变量**
+
+```bash 
+# leave blank if you use default ak/sk profile. Other wise provide the profile name for profile used for bedrock
+BEDROCK_SECRETS_AK_SK=bedrock-ak-sk
+OPENSEARCH_SECRETS_URL_HOST=opensearch-host-url
+OPENSEARCH_SECRETS_USERNAME_PASSWORD=opensearch-master-user
+```
+
+
+将上述的配置，存放到.env中
+
+
+### 5.2 配置登录密码
 
 配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
 
@@ -214,7 +369,9 @@ bash docker-compose-build.sh
 ```
 
 
-## 5. 初始化MySQL
+## 5. 初始化MySQL Docker（可选项）
+
+如果您已经有自己的数据库连接，此步骤可以跳过，此步骤只针对部署了MySQL Docker的情况
 
 在终端里继续执行以下命令:
 
@@ -226,9 +383,10 @@ unzip init_mysql_db.sql.zip && cd ..
 docker exec nlq-mysql sh -c "mysql -u root -ppassword -D llm  < /opt/data/init_mysql_db.sql"
 ```
 
-## 6. 初始化Amazon OpenSearch docker版本
+## 6. 初始化Amazon OpenSearch docker版本 （可选项）
 
 6.1 通过创建新索引来初始化示例数据的索引
+
 ```bash
 docker exec nlq-webserver python opensearch_deploy.py
 ```
