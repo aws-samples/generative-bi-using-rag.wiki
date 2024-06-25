@@ -353,6 +353,19 @@ password:
 
 # CDK部署（正在测试）
 
+## 1、global部署
+
+```bash
+sudo yum install -y pip git npm docker
+
+sudo npm install -g aws-cdk
+
+sudo npm install -g aws-cdk-lib
+
+```
+
+
+
 对于全球区域,执行以下命令:
 ```bash
 cd generative-bi-using-rag/source/resources
