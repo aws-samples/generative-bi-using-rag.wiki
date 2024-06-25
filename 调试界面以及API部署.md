@@ -339,12 +339,16 @@ username: admin
 password: 
 ```
 
+
 ## 7. 访问API
 
 在浏览器中打开网址: `http://<your-ec2-public-ip>:8000` 
 
 注意:使用 HTTP 而不是 HTTPS。
 
+## 8、准备数据库链接
+
+需要用户准备好数据库链接，RDS MySQL，Amazon Redshift，PostgreSQL
 
 
 # CDK部署（正在测试）
