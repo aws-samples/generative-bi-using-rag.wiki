@@ -150,7 +150,7 @@ newgrp docker
 
 ## 3. 准备OpenSearch服务
 
-### 3.1 使用AWS服务（推荐）
+### 3.1 使用AWS服务
 
 创建AWS OpenSearch 服务，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
 
@@ -169,17 +169,6 @@ newgrp docker
 - 密钥键值
   - 密钥键：username，密钥值，xxxx
   - 密钥键：password，密钥值，xxxx
-
-
-### 3.2 使用OpenSearch Docker服务（强烈不推荐）
-
-```bash
-# 以用户ec2-user作为登录用户
-
-# 配置OpenSearch的服务器参数
-sudo sh -c "echo 'vm.max_map_count=262144' > /etc/sysctl.conf" && sudo sysctl -p
-
-```
 
 
 ## 4. 准备访问BedRock的权限
@@ -225,46 +214,12 @@ cd generative-bi-using-rag/application && cp .env.template .env
 
 - OpenSearch配置
 
-OpenSearch 有两种，如果是AWS OpenSearch 服务的话，请使用如下配置
-
-
 ```bash
 OPENSEARCH_TYPE=service       # 设置OpenSearch类型
 AOS_AWS_REGION=us-west-2      # 设置OpenSearch region
 AOS_INDEX=uba                 # 设置索引名称
 AOS_INDEX_NER=uba_ner         # 设置索引名称
 AOS_INDEX_AGENT=uba_agent     # 设置索引名称
-```
-
-如果是本地启动的OpenSearch Docker的话，使用如下配置
-
-```bash
-OPENSEARCH_TYPE=docker
-AOS_HOST=opensearch-node1
-AOS_PORT=9200
-AOS_AWS_REGION=us-west-2
-AOS_DOMAIN=llm-data-analytics
-AOS_INDEX=uba
-AOS_INDEX_NER=uba_ner
-AOS_INDEX_AGENT=uba_agent
-AOS_USER=admin
-AOS_PASSWORD=admin
-```
-
-
-- 数据库配置
-
-
-如果用户有自己的数据库RDS MySQL，Amazon Redshift，PostgreSQL，用户需要准备好数据库链接
-
-如果用户暂时不准备创建RDS，那么可以使用本地的MySQL Docker 验证效果，相关配置如下，如果已经有数据库连接，下面的配置可以删除
-
-```bash
-RDS_MYSQL_USERNAME=llmdata
-RDS_MYSQL_PASSWORD=llmdata
-RDS_MYSQL_HOST=mysql-db
-RDS_MYSQL_PORT=3306
-RDS_MYSQL_DBNAME=llm
 ```
 
 - Embedding设置
@@ -371,30 +326,7 @@ bash docker-compose-build.sh
 ```
 
 
-## 5. 初始化MySQL Docker（可选项）
-
-如果您已经有自己的数据库连接，此步骤可以跳过，此步骤只针对部署了MySQL Docker的情况
-
-在终端里继续执行以下命令:
-
-```bash
-cd initial_data && wget https://github.com/fengxu1211/generative-bi-using-rag/raw/demo_data/application/initial_data/init_mysql_db.sql.zip
-
-unzip init_mysql_db.sql.zip && cd ..
-
-docker exec nlq-mysql sh -c "mysql -u root -ppassword -D llm  < /opt/data/init_mysql_db.sql"
-```
-
-## 6. 初始化Amazon OpenSearch docker版本 （可选项）
-
-6.1 通过创建新索引来初始化示例数据的索引
-
-```bash
-docker exec nlq-webserver python opensearch_deploy.py
-```
-
-
-## 7. 访问Streamlit Web UI调试页面
+## 6. 访问Streamlit Web UI调试页面
 
 在浏览器中打开网址: `http://<your-ec2-public-ip>` 
 
@@ -407,7 +339,7 @@ username: admin
 password: 
 ```
 
-## 8. 访问API
+## 7. 访问API
 
 在浏览器中打开网址: `http://<your-ec2-public-ip>:8000` 
 
