@@ -11,7 +11,7 @@
 
 ## 2. 配置权限
 
-2.1 IAM Role的权限
+### 2.1 IAM Role的权限
 
 创建一个新的IAM Role，名字为genbirag-service-role，具体设置为：
    - 信任实体：AWS服务
@@ -88,14 +88,16 @@
 
 最后为你的EC2实例绑定IAM角色, 可以参考[EC2文档-使用IAM角色](https://docs.aws.amazon.com/zh_cn/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html#working-with-iam-roles)
 
-2.2 Amazon Bedrock的模型访问权限
+### 2.2 Amazon Bedrock的模型访问权限
 
 确保您已在us-west-2(美国西部(俄勒冈州))区域的AWS控制台中为Anthropic Claude模型和Amazon Titan嵌入模型启用了模型访问。
 
 ![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/17d6f728-f214-4c04-b5fa-e4552539f1a1)
 
+BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
 
 ## 3. 安装Docker和Docker Compose
+
 在EC2中，以ec2-user用户通过SSH命令行登录或者使用AWS EC2控制台的EC2 Instance Connect功能登录命令行，在会话下执行以下命令。
 
 **注意：所有命令请一行一行执行。**
