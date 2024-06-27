@@ -1,5 +1,250 @@
 # 手动部署
 
+## 1、创建ECR仓库
+
+本文架构图中使用ECS服务，在部署服务，在使用之前，需要先创建一个ECR仓库
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/54c6f257-aae7-4eb9-a9d0-5ef0476ba81a)
+
+
+然后可以查看推送命令
+
+
+![截屏2024-06-27 22 41 04](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/e086146d-7dbd-4cbf-bea9-0b4a0d1ca3fa)
+
+
+
+## 2、编译镜像，推送到ECR
+
+
+### 2-1、安装组件
+
+编译镜像，您可以使用可联网的本地开发环境或者Amazon EC2环境。
+
+本文以操作系统Amazon Linux 2023为例进行说明， 请登陆AWS console进入us-west-2（默认选择本区域）, 并进入EC2 Instance的管理界面，然后以ec2-user用户登录
+
+```bash
+sudo su - ec2-user
+```
+
+
+
+```bash
+# 对于组件
+
+sudo yum install docker python3-pip git -y
+
+# 安装aws cli
+
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+unzip awscliv2.zip
+
+sudo ./aws/install
+
+sudo ln -s /usr/local/bin/aws /usr/bin/aws
+
+# 安装docker-compose
+
+sudo pip3 install --ignore-installed docker-compose
+
+# 修复docker的python包装器7.0 SSL版本问题
+
+pip3 install docker==6.1.3 
+
+# 修复requests版本升级导致的问题
+
+pip3 install requests==2.31.0
+
+# 配置组件
+sudo systemctl enable docker
+
+sudo systemctl start docker
+
+sudo usermod -aG docker $USER
+
+# 刷新当前用户的组成员身份
+
+newgrp docker
+
+```
+
+然后下载代码
+
+```bash
+# 克隆代码
+git clone https://github.com/aws-samples/generative-bi-using-rag.git
+
+# 在.env文件里配置环境变量
+cd generative-bi-using-rag/application && cp .env.template .env 
+
+```
+
+### 2-3、登录密码设置
+
+配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
+
+
+修改如下文件
+
+application/config_files/stauth_config.yaml
+
+
+密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
+
+```bash
+pip install streamlit-authenticator~=0.3.2
+
+python3 generate_streamlit_password.py
+```
+
+输入需要转换的密码，就可以得到哈希过之后的密码，将改密码添加到，application/config_files/stauth_config.yaml文件中
+
+```
+please enter the password: abc
+
+hashed_passwords:  xxxxxxxxxxxx
+```
+
+将xxxxxxxxxxxx，copy到password这个地方，如果想添加多个用户名，也可以在stauth_config.yaml这个文件进行配置
+
+```
+credentials:
+  usernames:
+    admin:
+      email: amazon@amazon.com
+      failed_login_attempts: 0 # Will be managed automatically
+      logged_in: False # Will be managed automatically
+      name: AWS
+      password: # Set the password following instructions in README
+cookie:
+  expiry_days: 30
+  key: some_signature_key # Must be string
+  name: some_cookie_name
+pre-authorized:
+  emails:
+    - amazon@amazon.com
+```
+
+
+### 2-4、OpenSearch密钥设置
+
+由于需要使用OpenSearch进行向量检索，所以需要创建OpenSearch 实例，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
+
+创建完成之后，需要将host、用户名、密码一起上传到AWS Secrets Manager中
+
+具体示例如下
+
+密钥名称
+- opensearch-host-url
+- 密钥键值
+- 密钥键：host，密钥值：search-xxxx-xxxxx.aos.us-west-2.on.aws（不带http）
+
+
+- 密钥名称
+  - opensearch-master-user
+- 密钥键值
+  - 密钥键：username，密钥值，xxxx
+  - 密钥键：password，密钥值，xxxx
+
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/7213358e-e7a4-404b-8bd3-9099dcca5455)
+
+
+### 2-5、BedRock访问权限
+
+确保您已在us-west-2(美国西部(俄勒冈州))区域的AWS控制台中为Anthropic Claude模型和Amazon Titan嵌入模型启用了模型访问。
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/ffd75bd6-064c-4809-97bb-165e5115fd95)
+
+
+BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
+
+- IAM 方式
+
+需要在ECR任务执行的时候，添加IAM Role
+
+
+### 2-5、配置环境变量
+
+这一步骤十分重要
+
+- OpenSearch配置
+
+```bash
+OPENSEARCH_TYPE=service       # 设置OpenSearch类型
+AOS_AWS_REGION=us-west-2      # 设置OpenSearch region
+AOS_INDEX=uba                 # 设置索引名称
+AOS_INDEX_NER=uba_ner         # 设置索引名称
+AOS_INDEX_AGENT=uba_agent     # 设置索引名称
+```
+
+- Embedding设置
+
+需要设置Embedding的模型名称和维度值
+
+```bash
+EMBEDDING_DIMENSION=1536
+BEDROCK_EMBEDDING_MODEL=amazon.titan-embed-text-v1
+```
+
+- AWS region配置
+
+```bash
+BEDROCK_REGION=us-west-2
+RDS_REGION_NAME=us-west-2
+AWS_DEFAULT_REGION=us-west-2
+DYNAMODB_AWS_REGION=us-west-2
+```
+
+- 密钥配置
+
+如果使用AK/SK访问BedRock，需要提前存储好AK/SK，到AWS Secrets Manager中
+
+如果使用IAM Role，请**删除BEDROCK_SECRETS_AK_SK变量**
+
+```bash 
+# leave blank if you use default ak/sk profile. Other wise provide the profile name for profile used for bedrock
+BEDROCK_SECRETS_AK_SK=bedrock-ak-sk
+OPENSEARCH_SECRETS_URL_HOST=opensearch-host-url
+OPENSEARCH_SECRETS_USERNAME_PASSWORD=opensearch-master-user
+```
+
+
+整理之后的配置文件如下：
+```bash
+OPENSEARCH_TYPE=service
+AOS_AWS_REGION=us-west-2
+AOS_INDEX=uba
+AOS_INDEX_NER=uba_ner
+AOS_INDEX_AGENT=uba_agent
+
+BEDROCK_REGION=us-west-2
+RDS_REGION_NAME=us-west-2
+AWS_DEFAULT_REGION=us-west-2
+DYNAMODB_AWS_REGION=us-west-2
+
+EMBEDDING_DIMENSION=1536
+BEDROCK_EMBEDDING_MODEL=amazon.titan-embed-text-v1
+
+# If you need to use ak/sk to access bedrock, please configure bedrock's ak/sk to Secrets Manager, Examples are as follows
+
+# BEDROCK_SECRETS_AK_SK=bedrock-ak-sk
+
+BEDROCK_SECRETS_AK_SK=
+
+OPENSEARCH_SECRETS_URL_HOST=opensearch-host-url
+OPENSEARCH_SECRETS_USERNAME_PASSWORD=opensearch-master-user
+
+```
+
+将上述的配置，存放到.env中
+
+
+### 
+
+
+
 ## 1. 准备EC2实例
 创建具有以下配置的EC2实例:
 
