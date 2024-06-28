@@ -164,30 +164,41 @@ BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "VisualEditor0",
-            "Effect": "Allow",
             "Action": [
-                "bedrock:InvokeModel",
-                "bedrock:InvokeModelWithResponseStream",
-                "dynamodb:*Table",
                 "dynamodb:*Item",
-                "dynamodb:Scan",
-                "dynamodb:Query"
+                "dynamodb:*Table",
+                "dynamodb:Query",
+                "dynamodb:Scan"
             ],
-            "Resource": [
-                "arn:aws:bedrock:us-west-2::foundation-model/*",
-                "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
-            ]
+            "Resource": "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID*:table/*",
+            "Effect": "Allow"
         },
         {
-            "Sid": "SecretsManagerAccess",
-            "Effect": "Allow",
-            "Action": [
-                "secretsmanager:GetSecretValue"
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": [
+                "arn:aws:secretsmanager:us-west-2:**YOURACCOUNTID*:secret:*"
             ],
-            "Resource": "arn:aws:secretsmanager:us-west-2:**YOURACCOUNTID**:secret:*"
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+            ],
+            "Resource": "arn:aws:bedrock:us-west-2:**YOURACCOUNTID*:foundation-model/*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "cognito-identity:*",
+                "cognito-idp:*"
+            ],
+            "Resource": [
+                "arn:aws:cognito-identity:us-west-2:**YOURACCOUNTID*:identitypool/*",
+                "arn:aws:cognito-idp:us-west-2:**YOURACCOUNTID*:userpool/*"
+            ],
+            "Effect": "Allow"
         }
-
     ]
 }
 ```
@@ -407,6 +418,23 @@ Image URL 从ECR中copy得到
 
 
 <img width="1268" alt="截屏2024-06-28 09 05 05" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/15edfbb3-6a97-4344-83d9-8929578e5880">
+
+
+<img width="1225" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/6ea83cbe-2527-48a2-b11a-e1971a1b1fbf">
+
+创建任务完成
+
+<img width="1261" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/70c8f568-5367-4da5-8c1c-1b2d620d543b">
+
+
+### 3-3、创建使用该任务定义的服务
+
+
+在导航窗格中，选择集群。在 Services（服务）选项卡上，选择 Create（创建）。在 Deployment configuration（部署配置）下，指定应用程序的部署方式。
+
+- 在 Task Definitions（任务定义）中，选择您在上一步骤中创建的任务定义。
+- 对于 Service name（服务名称），为您的服务输入一个名称。
+- 对于 Desired tasks（所需任务），选择最新的版本
 
 
 
