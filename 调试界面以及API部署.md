@@ -449,10 +449,27 @@ Image URL 从ECR中copy得到
 
 <img width="1195" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/a9253ac0-ad2f-446e-9b62-2a311464513a">
 
+Services创建完成
+
+<img width="1211" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/3a998a90-c1b3-41e9-8b6f-3830d773f6c7">
 
 
+最后可以页面地址
 
-## 8、准备数据库链接
+<img width="1207" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/cc6ee3d0-c2c2-429e-8542-6f1d7d630b35">
+
+### 3-4、访问Web UI调试页面
+
+在浏览器中打开网址: http://<your-ecs-public-ip:8501> 
+
+注意:使用 HTTP 而不是 HTTPS。
+
+输入设置的用户名和密码
+
+username: admin
+password: 
+
+## 4、准备数据库链接
 
 需要用户准备好数据库链接，RDS MySQL，Amazon Redshift，PostgreSQL
 
@@ -486,7 +503,7 @@ npm install
 npx cdk deploy --parameters S3ModelAssetsBucket=<s3_bucket_name>
 ```
 
-### 3. 访问 Streamlit Web UI
+### 3. 访问 Web UI
 在 CDK 堆栈部署后,等待大约10分钟以完成初始化。然后,在浏览器中打开 Streamlit Web UI:`http://<your-ec2-public-ip>`
 
 注意:使用 HTTP 而不是 HTTPS。
