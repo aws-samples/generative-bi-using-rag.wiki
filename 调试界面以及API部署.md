@@ -349,8 +349,64 @@ platform根据目标运行平台选择 不写默认会遵从构建机的平台
 <img width="1840" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/408a638f-4809-4544-8597-e29e3b5f1a23">
 
 
-<img width="1361" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/45e13d30-b4da-4a3f-9850-9828d5742e7e">
+Task roles 的时候，我们需要添加相关的Role权限
 
+
+
+<img width="1371" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/ddfb9b20-9c55-472c-8575-f2f0766d3644">
+
+相关的权限如下：
+
+```bash
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "dynamodb:*Item",
+                "dynamodb:*Table",
+                "dynamodb:Query",
+                "dynamodb:Scan"
+            ],
+            "Resource": "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID*:table/*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": "secretsmanager:GetSecretValue",
+            "Resource": [
+                "arn:aws:secretsmanager:us-west-2:**YOURACCOUNTID*:secret:*"
+            ],
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+            ],
+            "Resource": "arn:aws:bedrock:us-west-2:**YOURACCOUNTID*:foundation-model/*",
+            "Effect": "Allow"
+        },
+        {
+            "Action": [
+                "cognito-identity:*",
+                "cognito-idp:*"
+            ],
+            "Resource": [
+                "arn:aws:cognito-identity:us-west-2:**YOURACCOUNTID*:identitypool/*",
+                "arn:aws:cognito-idp:us-west-2:**YOURACCOUNTID*:userpool/*"
+            ],
+            "Effect": "Allow"
+        }
+    ]
+}
+```
+
+
+Image URL 从ECR中copy得到
+
+
+
+<img width="1268" alt="截屏2024-06-28 09 05 05" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/15edfbb3-6a97-4344-83d9-8929578e5880">
 
 
 
