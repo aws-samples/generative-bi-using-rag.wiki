@@ -344,6 +344,14 @@ platform根据目标运行平台选择 不写默认会遵从构建机的平台
 <img width="1428" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/4489dc43-fd0d-4621-b5f0-381a1e19af85">
 
 
+### 3-2、创建Task
+
+<img width="1840" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/408a638f-4809-4544-8597-e29e3b5f1a23">
+
+
+<img width="1361" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/45e13d30-b4da-4a3f-9850-9828d5742e7e">
+
+
 
 
 ## 1. 准备EC2实例
