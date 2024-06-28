@@ -1,4 +1,42 @@
-# 手动部署
+# CDK部署
+
+## 1、global部署
+
+```bash
+sudo yum install -y pip git npm docker
+sudo npm install -g aws-cdk
+sudo npm install -g aws-cdk-lib
+```
+
+```bash
+export AWS_ACCOUNT_ID=XXXXXXXXXXXX
+export AWS_REGION=xx-xx-x
+```
+
+对于全球区域,执行以下命令:
+
+```bash
+cd generative-bi-using-rag/source/resources
+
+export AWS_DEFAULT_REGION=us-west-2
+cdk bootstrap
+cdk deploy GenBiMainStack --require-approval never
+```
+
+部署时间大约在40-50分钟左右
+
+部署完成后，可以看到如下信息
+
+```bash
+GenBiMainStack.AOSDomainEndpoint = XXXXX.us-west-2.es.amazonaws.com
+GenBiMainStack.APIEndpoint = XXXXX.us-west-2.elb.amazonaws.com
+GenBiMainStack.FrontendEndpoint = XXXXX.us-west-2.elb.amazonaws.com
+GenBiMainStack.StreamlitEndpoint = XXXXX.us-west-2.elb.amazonaws.com
+```
+
+
+
+# 手动部署-调试界面
 
 ## 1、创建ECR仓库
 
@@ -474,36 +512,3 @@ password:
 需要用户准备好数据库链接，RDS MySQL，Amazon Redshift，PostgreSQL
 
 
-# CDK部署
-
-## 1、global部署
-
-```bash
-sudo yum install -y pip git npm docker
-
-sudo npm install -g aws-cdk
-
-sudo npm install -g aws-cdk-lib
-
-```
-
-
-
-对于全球区域,执行以下命令:
-```bash
-cd generative-bi-using-rag/source/resources
-npm install
-npx cdk deploy
-```
-
-对于中国区域,执行以下命令:
-```bash
-cd generative-bi-using-rag/source/resources 
-npm install
-npx cdk deploy --parameters S3ModelAssetsBucket=<s3_bucket_name>
-```
-
-### 3. 访问 Web UI
-在 CDK 堆栈部署后,等待大约10分钟以完成初始化。然后,在浏览器中打开 Streamlit Web UI:`http://<your-ec2-public-ip>`
-
-注意:使用 HTTP 而不是 HTTPS。
