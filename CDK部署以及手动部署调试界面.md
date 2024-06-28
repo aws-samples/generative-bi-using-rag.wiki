@@ -40,6 +40,8 @@ GenBiMainStack.StreamlitEndpoint = XXXXX.us-west-2.elb.amazonaws.com
 
 # 手动部署-调试界面
 
+如果上一步，CDK部署失败，可以尝试手动部署调试界面
+
 ## 1、创建ECR仓库
 
 本文架构图中使用ECS服务，在手动部署服务之前，需要先创建一个ECR仓库
