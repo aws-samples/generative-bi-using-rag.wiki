@@ -2,19 +2,13 @@
 
 ## 1、创建ECR仓库
 
-本文架构图中使用ECS服务，在部署服务，在使用之前，需要先创建一个ECR仓库
+本文架构图中使用ECS服务，在手动部署服务之前，需要先创建一个ECR仓库
 
 ![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/54c6f257-aae7-4eb9-a9d0-5ef0476ba81a)
 
 
-然后可以查看推送命令
 
-
-![截屏2024-06-27 22 41 04](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/e086146d-7dbd-4cbf-bea9-0b4a0d1ca3fa)
-
-
-
-## 2、编译镜像，推送到ECR
+## 2、编译镜像
 
 
 ### 2-1、安装组件
@@ -129,7 +123,7 @@ pre-authorized:
 
 ### 2-4、OpenSearch密钥设置
 
-由于需要使用OpenSearch进行向量检索，所以需要创建OpenSearch 实例，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
+由于需要使用OpenSearch进行向量检索，所以需要创建OpenSearch实例，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
 
 创建完成之后，需要将host、用户名、密码一起上传到AWS Secrets Manager中
 
@@ -162,7 +156,86 @@ BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
 
 - IAM 方式
 
-需要在ECR任务执行的时候，添加IAM Role
+需要在ECR任务执行的时候，添加IAM Role，IAM Role的示例如下：
+
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream",
+                "dynamodb:*Table",
+                "dynamodb:*Item",
+                "dynamodb:Scan",
+                "dynamodb:Query"
+            ],
+            "Resource": [
+                "arn:aws:bedrock:us-west-2::foundation-model/*",
+                "arn:aws:dynamodb:us-west-2:**YOURACCOUNTID**:table/Nlq*"
+            ]
+        },
+        {
+            "Sid": "SecretsManagerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws:secretsmanager:us-west-2:**YOURACCOUNTID**:secret:*"
+        }
+
+    ]
+}
+```
+国内用户权限
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:*Table",
+                "dynamodb:*Item",
+                "dynamodb:Scan",
+                "dynamodb:Query"
+            ],
+            "Resource": "arn:aws-cn:dynamodb:cn-north-1:**YOURACCOUNTID**:table/Nlq*"
+            
+        },
+        {
+            "Sid": "SecretsManagerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws-cn:secretsmanager:cn-north-1:**YOURACCOUNTID**:secret:*"
+        }
+
+    ]
+}
+
+```
+
+- AK/SK 方式
+
+如果不使用IAM Role的方式，需要提前准备好AK/SK，将AK/SK存储到AWS Secrets Manager中
+
+示例如下：
+
+- 密钥名称
+  - bedrock-ak-sk
+- 密钥键值
+  - 密钥键：access_key_id，密钥值，xxxx
+  - 密钥键：secret_access_key，密钥值，xxxx
+
+
 
 
 ### 2-5、配置环境变量
@@ -241,7 +314,35 @@ OPENSEARCH_SECRETS_USERNAME_PASSWORD=opensearch-master-user
 将上述的配置，存放到.env中
 
 
-### 
+### 2-6、编辑镜像
+
+我们已经创建了ECR仓库，然后可以查看推送命令
+
+
+![截屏2024-06-27 22 41 04](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/e086146d-7dbd-4cbf-bea9-0b4a0d1ca3fa)
+
+进行第2步，打包镜像的时候，需要使用下面的命令进行替换
+
+platform根据目标运行平台选择 不写默认会遵从构建机的平台
+
+```bash
+# run on linux ec2/lambda/ecs(amd64)
+# docker buildx build --platform linux/amd64 --network host -t genbi-deploy .
+```
+
+最后将镜像推动到ECR中
+
+<img width="1581" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/66bf5195-a77f-4d48-a5ab-9127d4b13147">
+
+
+## 3、ECS部署
+
+### 3-1、创建ECS集群
+
+其中，Infrastructure 类型建议选择AWS Fargate (serverless)
+
+<img width="1428" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/4489dc43-fd0d-4621-b5f0-381a1e19af85">
+
 
 
 
