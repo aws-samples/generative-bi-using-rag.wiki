@@ -363,6 +363,9 @@ platform根据目标运行平台选择 不写默认会遵从构建机的平台
 Task roles 的时候，我们需要添加相关的Role权限
 
 
+<img width="1268" alt="截屏2024-06-28 09 05 05" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/15edfbb3-6a97-4344-83d9-8929578e5880">
+
+我们可以在IAM中创建一个新的Role
 
 <img width="1371" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/ddfb9b20-9c55-472c-8575-f2f0766d3644">
 
@@ -417,7 +420,7 @@ Image URL 从ECR中copy得到
 
 
 
-<img width="1268" alt="截屏2024-06-28 09 05 05" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/15edfbb3-6a97-4344-83d9-8929578e5880">
+
 
 
 <img width="1225" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/6ea83cbe-2527-48a2-b11a-e1971a1b1fbf">
