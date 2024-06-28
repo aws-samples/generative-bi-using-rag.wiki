@@ -1,8 +1,8 @@
-# CDK部署
+# 1、CDK部署
 
 目前该CDK版本，可以部署调试界面，终端用户界面以及OpenSearch服务
 
-## 1、global区域部署
+## 1-1、global区域部署
 
 ```bash
 sudo yum install -y pip git npm docker
@@ -38,11 +38,11 @@ GenBiMainStack.StreamlitEndpoint = XXXXX.us-west-2.elb.amazonaws.com
 
 
 
-# 手动部署-调试界面
+# 2、手动部署-调试界面
 
 如果上一步，CDK部署失败，可以尝试手动部署调试界面
 
-## 1、创建ECR仓库
+## 2-1、创建ECR仓库
 
 本文架构图中使用ECS服务，在手动部署服务之前，需要先创建一个ECR仓库
 
@@ -50,10 +50,10 @@ GenBiMainStack.StreamlitEndpoint = XXXXX.us-west-2.elb.amazonaws.com
 
 
 
-## 2、编译镜像
+## 2-2、编译镜像
 
 
-### 2-1、安装组件
+### 2-2-1、安装组件
 
 编译镜像，您可以使用可联网的本地开发环境或者Amazon EC2环境。
 
@@ -116,7 +116,7 @@ cd generative-bi-using-rag/application && cp .env.template .env
 
 ```
 
-### 2-3、登录密码设置
+### 2-2-3、登录密码设置
 
 配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
 
@@ -163,7 +163,7 @@ pre-authorized:
 ```
 
 
-### 2-4、OpenSearch密钥设置
+### 2-2-4、OpenSearch密钥设置
 
 由于需要使用OpenSearch进行向量检索，所以需要创建OpenSearch实例，POC建议使用m5.large.search，生产环境，建议使用r6g.2xlarge.search
 
@@ -187,7 +187,7 @@ pre-authorized:
 ![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/7213358e-e7a4-404b-8bd3-9099dcca5455)
 
 
-### 2-5、BedRock访问权限
+### 2-2-5、BedRock访问权限
 
 确保您已在us-west-2(美国西部(俄勒冈州))区域的AWS控制台中为Anthropic Claude模型和Amazon Titan嵌入模型启用了模型访问。
 
@@ -291,7 +291,7 @@ BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
 
 
 
-### 2-5、配置环境变量
+### 2-2-6、配置环境变量
 
 这一步骤十分重要
 
@@ -367,7 +367,7 @@ OPENSEARCH_SECRETS_USERNAME_PASSWORD=opensearch-master-user
 将上述的配置，存放到.env中
 
 
-### 2-6、编辑镜像
+### 2-2-7、编辑镜像
 
 我们已经创建了ECR仓库，然后可以查看推送命令
 
@@ -388,16 +388,16 @@ platform根据目标运行平台选择 不写默认会遵从构建机的平台
 <img width="1581" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/66bf5195-a77f-4d48-a5ab-9127d4b13147">
 
 
-## 3、ECS部署
+## 2-3、ECS部署
 
-### 3-1、创建ECS集群
+### 2-3-1、创建ECS集群
 
 其中，Infrastructure 类型建议选择AWS Fargate (serverless)
 
 <img width="1428" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/4489dc43-fd0d-4621-b5f0-381a1e19af85">
 
 
-### 3-2、创建Task
+### 2-3-2、创建Task
 
 <img width="1840" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/408a638f-4809-4544-8597-e29e3b5f1a23">
 
@@ -472,7 +472,7 @@ Image URL 从ECR中copy得到
 <img width="1261" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/70c8f568-5367-4da5-8c1c-1b2d620d543b">
 
 
-### 3-3、创建使用该任务定义的服务
+### 2-3-3、创建使用该任务定义的服务
 
 
 在导航窗格中，选择集群。在 Services（服务）选项卡上，选择 Create（创建）。在 Deployment configuration（部署配置）下，指定应用程序的部署方式。
@@ -500,7 +500,7 @@ Services创建完成
 
 <img width="1207" alt="image" src="https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/cc6ee3d0-c2c2-429e-8542-6f1d7d630b35">
 
-### 3-4、访问Web UI调试页面
+### 2-3-4、访问Web UI调试页面
 
 在浏览器中打开网址: http://<your-ecs-public-ip:8501> 
 
@@ -511,7 +511,7 @@ Services创建完成
 username: admin
 password: 
 
-## 4、准备数据库链接
+## 2-4、准备数据库链接
 
 需要用户准备好数据库链接，RDS MySQL，Amazon Redshift，PostgreSQL
 
