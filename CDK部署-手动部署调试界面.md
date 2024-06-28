@@ -1,6 +1,8 @@
 # CDK部署
 
-## 1、global部署
+目前该CDK版本，可以部署调试界面，终端用户界面以及OpenSearch服务
+
+## 1、global区域部署
 
 ```bash
 sudo yum install -y pip git npm docker
@@ -18,8 +20,8 @@ export AWS_REGION=xx-xx-x
 ```bash
 cd generative-bi-using-rag/source/resources
 
-export AWS_DEFAULT_REGION=us-west-2
 cdk bootstrap
+
 cdk deploy GenBiMainStack --require-approval never
 ```
 
