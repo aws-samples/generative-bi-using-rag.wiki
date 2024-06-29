@@ -2,7 +2,55 @@
 
 目前该CDK版本，可以部署调试界面，终端用户界面以及OpenSearch服务
 
-## 1-1、global区域部署
+
+### 1-1、登录密码设置
+
+配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
+
+
+修改如下文件
+
+application/config_files/stauth_config.yaml
+
+
+密码需要从明文转换成哈希过之后的密码，可以通过如下方式，获取
+
+```bash
+pip install streamlit-authenticator~=0.3.2
+
+python3 generate_streamlit_password.py
+```
+
+输入需要转换的密码，就可以得到哈希过之后的密码，将改密码添加到，application/config_files/stauth_config.yaml文件中
+
+```
+please enter the password: abc
+
+hashed_passwords:  xxxxxxxxxxxx
+```
+
+将xxxxxxxxxxxx，copy到password这个地方，如果想添加多个用户名，也可以在stauth_config.yaml这个文件进行配置
+
+```
+credentials:
+  usernames:
+    admin:
+      email: amazon@amazon.com
+      failed_login_attempts: 0 # Will be managed automatically
+      logged_in: False # Will be managed automatically
+      name: AWS
+      password: # Set the password following instructions in README
+cookie:
+  expiry_days: 30
+  key: some_signature_key # Must be string
+  name: some_cookie_name
+pre-authorized:
+  emails:
+    - amazon@amazon.com
+```
+
+
+## 1-2、global区域部署
 
 ```bash
 sudo yum install -y pip git npm docker
