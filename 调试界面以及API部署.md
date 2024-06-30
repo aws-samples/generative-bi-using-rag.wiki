@@ -3,7 +3,105 @@
 目前该CDK版本，可以部署调试界面，终端用户界面以及OpenSearch服务
 
 
-### 1-1、登录密码设置
+### 1、准备工作
+
+进行CDK安装需要依赖python,pip和npm环境。您可以使用可联网的本地开发环境或者Amazon EC2环境。本文以操作系统Amazon Linux 2023为例进行说明， 请登陆AWS console进入us-east-1， 并进入EC2 Instance的管理界面，如下：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/2a1291ff-e3a3-4e94-9656-53f2e13a6ed5)
+
+点击Launch Instances, 输入EC2实例的名称，例如GenBI_installer，点击Browse more AMIs:
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/8d22aed1-ce82-4d09-852a-58fdee962dbb)
+
+
+操作系统默认选择Amazon Linux 2023 AMI
+
+在Instance type选项，选择实例t3.large，如下图
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/b0c69cda-86fd-4f15-8b9d-364ece7168d7)
+
+点击Create new key pair并保存以便后续SSH登陆使用，例如GenBI_installer.pem
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/c66de1ef-b2a3-484a-a48c-ea07828c4d2c)
+
+
+存储空间默认设定20g，安全组保持默认：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/ad027864-21f6-49fb-afb2-4371e55d9105)
+
+
+点击Advanced details，在IAM instance profile，点击create new IAM profile：
+
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/746bf609-3c17-4275-b03e-4ffa28249810)
+
+点击“Create Role”：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/f96cebc8-6151-4737-a9a6-55bebd3d4121)
+
+
+选择AWS Serivie以及EC2作为Serivce or Use Case：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/d640b438-09b6-4128-92f9-8765a2f22e0d)
+
+
+选择AdministratorAccess作为Permission Policy：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/85918782-8c5f-4eca-a734-ec9080a8edf6)
+
+输入Role Name 为genbi_installer_role, 点击创建“Create Role”:
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/c6a38790-92df-4c33-a4aa-828034457bf6)
+
+回到EC2 instance控制台在IAM Instance Profile处选取这个IAM Role "genbi_installer_role"
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/488a36b2-3068-48ce-a9ef-c15d278091a3)
+
+点击Launch，等待EC2实例初始化和启动，实例启动后，如下图：
+
+![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/452baa2f-b153-45f2-ae07-3d3a6c997354)
+
+
+
+### 1-2、CDK安装部署准备
+
+使用“ec2-user”用户以及保存的key pair文件（例如GenBI_installer.pem）登录到该EC2实例,进入/home/ec2-user/目录. 该版本通常已经内置python3，先安装pip,git与npm等环境依赖
+
+
+```bash
+sudo yum install -y pip git npm docker
+```
+然后安装 AWS CDK
+
+```bash
+sudo npm install -g aws-cdk
+
+npm install aws-cdk-lib
+```
+
+启动docker
+
+```bash
+sudo yum install docker -y
+
+sudo service docker start
+
+sudo chmod 666 /var/run/docker.sock
+```
+
+下载最新版本代码，执行如下命令：
+
+```bash
+git clone https://github.com/aws-samples/generative-bi-using-rag
+
+cd generative-bi-using-rag/application && cp .env.template .env 
+
+```
+
+（注：中国区github有可能连接稳定性问题，您也可以将public repo的软件包手动从github下载下来）
+
+#### 1-2-1、设置调试界面的密码
+
 
 配置登录的用户名和密码，**部署代码之前，必须设置登录用户名和密码**
 
@@ -50,20 +148,14 @@ pre-authorized:
 ```
 
 
-## 1-2、global区域部署
+## 1-3、CDK部署
 
-```bash
-sudo yum install -y pip git npm docker
-sudo npm install -g aws-cdk
-sudo npm install -g aws-cdk-lib
-```
+将您的账号信息以及需要部署的Region ID导入到环境变量中，本workshop建议您将智能搜索方案部署在us-east-1：
 
 ```bash
 export AWS_ACCOUNT_ID=XXXXXXXXXXXX
 export AWS_REGION=xx-xx-x
 ```
-
-对于全球区域,执行以下命令:
 
 ```bash
 cd generative-bi-using-rag/source/resources
@@ -71,18 +163,24 @@ cd generative-bi-using-rag/source/resources
 cdk bootstrap
 
 cdk deploy GenBiMainStack --require-approval never
+
 ```
 
-部署时间大约在40-50分钟左右
+部署完成之后，可以得到endpoint的地址
 
-部署完成后，可以看到如下信息
 
 ```bash
-GenBiMainStack.AOSDomainEndpoint = XXXXX.us-west-2.es.amazonaws.com
-GenBiMainStack.APIEndpoint = XXXXX.us-west-2.elb.amazonaws.com
-GenBiMainStack.FrontendEndpoint = XXXXX.us-west-2.elb.amazonaws.com
-GenBiMainStack.StreamlitEndpoint = XXXXX.us-west-2.elb.amazonaws.com
+GenBiMainStack.AOSDomainEndpoint = XXXXX.us-east-1.es.amazonaws.com
+GenBiMainStack.APIEndpoint = XXXXX.us-east-1.elb.amazonaws.com
+GenBiMainStack.FrontendEndpoint = XXXXX.us-east-1.elb.amazonaws.com
+GenBiMainStack.StreamlitEndpoint = XXXXX.us-east-1.elb.amazonaws.com
+
 ```
+
+GenBiMainStack.StreamlitEndpoint 这个页面是系统的调试页面
+
+GenBiMainStack.FrontendEndpoint 这个页面是针对普通用户的界面
+
 
 
 
@@ -324,24 +422,9 @@ BedRock的访问，可以使用IAM Role或者AK/SK两种方式进行访问
 
 ```
 
-- AK/SK 方式
-
-如果不使用IAM Role的方式，需要提前准备好AK/SK，将AK/SK存储到AWS Secrets Manager中
-
-示例如下：
-
-- 密钥名称
-  - bedrock-ak-sk
-- 密钥键值
-  - 密钥键：access_key_id，密钥值，xxxx
-  - 密钥键：secret_access_key，密钥值，xxxx
-
-
-
 
 ### 2-2-6、配置环境变量
 
-这一步骤十分重要
 
 - OpenSearch配置
 
