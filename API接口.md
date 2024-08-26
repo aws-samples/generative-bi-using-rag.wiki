@@ -20,13 +20,13 @@
 - /qa/option
   - 获取LLM以及Data Profile信息
 
-![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/1eb0f2ce-d14d-409b-b16e-bad5195871ff)
+<img width="1454" alt="image" src="https://github.com/user-attachments/assets/00829e29-7c0f-47ee-8730-d7eb48df29a1">
 
 
 - /qa/get_custom_question
   - 获取用户自定义问题
 
-![image](https://github.com/aws-samples/generative-bi-using-rag/assets/12369067/896af118-2a4a-4758-bd26-328052c4c3b6)
+<img width="1441" alt="image" src="https://github.com/user-attachments/assets/16948b3b-3b5a-4a8f-bbb6-bc93d8dda1e8">
 
 
 - /qa/ask （废弃）
